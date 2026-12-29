@@ -8,12 +8,16 @@ googleCalendarUrl.searchParams.set(
   "Celebración de los XV años de Anandha Georyet Alkhatib Altuve. Código de vestimenta: Formal (evitar Rosa, Fucsia, Dorado y Vino). Solo adultos."
 );
 googleCalendarUrl.searchParams.set("location", "Club Italven, Valera");
+
+const webCalendarHref = googleCalendarUrl.toString();
+const androidIntentHref = `intent://calendar.google.com/calendar/render?${googleCalendarUrl.searchParams.toString()}#Intent;scheme=https;package=com.google.android.calendar;S.browser_fallback_url=${encodeURIComponent(webCalendarHref)};end`;
 ---
 
 <a
-  href={googleCalendarUrl.toString()}
-  target="_blank"
-  rel="noopener noreferrer"
+  id="calendar-action-btn"
+  href="/anandha-xv.ics"
+  data-web-href={webCalendarHref}
+  data-android-href={androidIntentHref}
   class="btn-petal inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full text-lila-profundo font-sans text-[15px] font-medium tracking-wide focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lila-bruma"
 >
   <svg
@@ -32,5 +36,28 @@ googleCalendarUrl.searchParams.set("location", "Club Italven, Valera");
     <line x1="3" y1="10" x2="21" y2="10" />
     <path d="M12 14v4M10 16h4" />
   </svg>
-  <span>Abrir en Google Calendar</span>
+  <span>Agendar en mi calendario</span>
 </a>
+
+<script>
+  const btn = document.getElementById("calendar-action-btn") as HTMLAnchorElement | null;
+  if (btn) {
+    const ua = navigator.userAgent;
+    const isAndroid = /Android/i.test(ua);
+    const isIOS =
+      /iPad|iPhone|iPod/i.test(ua) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+    if (isAndroid) {
+      const androidHref = btn.dataset.androidHref;
+      if (androidHref) btn.href = androidHref;
+    } else if (!isIOS) {
+      const webHref = btn.dataset.webHref;
+      if (webHref) {
+        btn.href = webHref;
+        btn.target = "_blank";
+        btn.rel = "noopener noreferrer";
+      }
+    }
+  }
+</script>

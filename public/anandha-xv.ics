@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Anandha Georyet//XV Anos//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:anandha-xv-20270213@anandha15.vercel.app
+DTSTAMP:20261229T170000Z
+DTSTART:20270214T000000Z
+DTEND:20270214T050000Z
+SUMMARY:Mis XV Años — Anandha Georyet
+DESCRIPTION:Celebración de los XV años de Anandha Georyet Alkhatib Altuve. Código de vestimenta: Formal (evitar Rosa\, Fucsia\, Dorado y Vino). Solo adultos.
+LOCATION:Club Italven\, Valera
+GEO:9.227121;-70.660843
+URL:https://anandha15.vercel.app/
+END:VEVENT
+END:VCALENDAR
