@@ -1,0 +1,29 @@
+{
+  "name": "anandha15-web",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Invitación digital XV años — Anandha Georyet",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.32.1",
+  "engines": {
+    "node": "22.x"
+  },
+  "dependencies": {
+    "@fontsource/cormorant-garamond": "^6.0.1",
+    "@fontsource/dancing-script": "^6.0.1",
+    "@fontsource/quicksand": "^6.0.1",
+    "@tailwindcss/vite": "^4.1.18",
+    "astro": "^6.4.8",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.1.18"
+  }
+}

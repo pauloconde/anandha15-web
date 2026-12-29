@@ -1,0 +1,111 @@
+---
+import "@fontsource/dancing-script/500.css";
+import "@fontsource/dancing-script/600.css";
+import "@fontsource/cormorant-garamond/400.css";
+import "@fontsource/cormorant-garamond/400-italic.css";
+import "@fontsource/cormorant-garamond/500.css";
+import "@fontsource/cormorant-garamond/500-italic.css";
+import "@fontsource/cormorant-garamond/600.css";
+import "@fontsource/quicksand/400.css";
+import "@fontsource/quicksand/500.css";
+import "@fontsource/quicksand/600.css";
+import "../styles/global.css";
+
+import { getImage } from "astro:assets";
+import guirnaldaFloral from "../assets/images/guirnalda-floral-acuarela.png";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Mis XV Años — Anandha Georyet",
+  description = "Sábado 13 de febrero de 2027 · 8:00 PM · Club Italven, Valera. Toca el sello para abrir tu invitación.",
+} = Astro.props;
+
+const siteBase =
+  Astro.site ??
+  (import.meta.env.PUBLIC_SITE_URL ? new URL(import.meta.env.PUBLIC_SITE_URL) : undefined);
+
+const ogImageUrl = siteBase ? new URL("/og-invitacion.jpg", siteBase).toString() : "/og-invitacion.jpg";
+const canonicalUrl = siteBase ? new URL(Astro.url.pathname, siteBase).toString() : undefined;
+const ogTitle = "Mis XV Años · Anandha Georyet Alkhatib Altuve";
+const ogImageAlt = "Invitación floral en acuarela a los XV años de Anandha Georyet";
+
+const backdropFloral = await getImage({
+  src: guirnaldaFloral,
+  width: 1400,
+  format: "webp",
+  quality: 70,
+});
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fcf6f8" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+
+    <!-- Open Graph / WhatsApp -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_VE" />
+    <meta property="og:site_name" content="Mis XV Años — Anandha Georyet" />
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:secure_url" content={ogImageUrl} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={ogTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
+
+    <!-- Favicon e icono táctil -->
+    <link rel="icon" type="image/png" href="/apple-touch-icon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  </head>
+  <body class="envelope-locked min-h-dvh bg-papel-rubor text-tinta-cacao flex justify-center relative overflow-x-hidden">
+    <!-- Fondo floral envolvente exclusivo para pantallas anchas (desktop) -->
+    <div
+      aria-hidden="true"
+      class="hidden sm:block fixed inset-0 pointer-events-none overflow-hidden select-none"
+    >
+      <div class="absolute inset-0 wash-garden opacity-90"></div>
+      <img
+        src={backdropFloral.src}
+        alt=""
+        loading="lazy"
+        width={backdropFloral.attributes.width}
+        height={backdropFloral.attributes.height}
+        class="absolute -top-12 left-1/2 -translate-x-1/2 w-[1250px] max-w-none opacity-45 blur-[2px] mix-blend-multiply"
+      />
+      <img
+        src={backdropFloral.src}
+        alt=""
+        loading="lazy"
+        width={backdropFloral.attributes.width}
+        height={backdropFloral.attributes.height}
+        class="absolute -bottom-14 left-1/2 -translate-x-1/2 w-[1250px] max-w-none opacity-45 blur-[2px] rotate-180 mix-blend-multiply"
+      />
+    </div>
+
+    <!-- Tarjetón vertical móvil fijo (sin cambios de layout en desktop, sin bordes duros) -->
+    <div
+      class="relative z-10 w-full max-w-[430px] min-h-dvh paper-texture sm:my-6 sm:rounded-[32px] sm:shadow-[0_28px_90px_-24px_rgba(143,52,84,0.20)] overflow-hidden flex flex-col"
+    >
+      <slot />
+    </div>
+  </body>
+</html>

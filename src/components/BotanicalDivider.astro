@@ -1,0 +1,38 @@
+---
+interface Props {
+  variant?: "rose" | "lavender";
+}
+const { variant = "rose" } = Astro.props;
+---
+
+<div aria-hidden="true" class="flex items-center justify-center gap-3 py-2 select-none">
+  <span class="w-12 h-px bg-gradient-to-r from-transparent to-salvia-suave/65"></span>
+  <svg
+    class="w-7 h-7 text-salvia-profundo/80"
+    viewBox="0 0 32 32"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.15"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path
+      d="M16 26c0-7.5 4.8-12 10-14-2.4 6.2-5 9.8-10 14Z"
+      fill="rgba(156, 176, 142, 0.24)"
+    />
+    <path
+      d="M16 26c0-7.5-4.8-12-10-14 2.4 6.2 5 9.8 10 14Z"
+      fill={variant === "rose" ? "rgba(242, 168, 192, 0.26)" : "rgba(201, 176, 220, 0.28)"}
+    />
+    <circle
+      cx="16"
+      cy="9.5"
+      r="2.4"
+      fill={variant === "rose" ? "rgba(242, 168, 192, 0.52)" : "rgba(201, 176, 220, 0.55)"}
+      stroke="none"
+    />
+    <circle cx="11.5" cy="11.5" r="1.2" fill="rgba(201, 176, 220, 0.45)" stroke="none" />
+    <circle cx="20.5" cy="11.5" r="1.2" fill="rgba(242, 168, 192, 0.45)" stroke="none" />
+  </svg>
+  <span class="w-12 h-px bg-gradient-to-l from-transparent to-salvia-suave/65"></span>
+</div>

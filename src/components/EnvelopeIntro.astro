@@ -1,0 +1,113 @@
+---
+import { Picture } from "astro:assets";
+import guirnaldaFloral from "../assets/images/guirnalda-floral-acuarela.png";
+---
+
+<div
+  id="envelope-overlay"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="envelope-title"
+  class="envelope-overlay fixed inset-0 z-50 flex items-center justify-center bg-papel-rubor/85 backdrop-blur-sm"
+>
+  <div
+    class="relative w-full max-w-[430px] h-dvh sm:h-[min(860px,92dvh)] sm:rounded-[32px] paper-texture sm:shadow-[0_32px_90px_-20px_rgba(143,52,84,0.28)] overflow-hidden flex flex-col items-center justify-between px-6 py-8 text-center"
+  >
+    <!-- Solapa superior orgánica en papel translúcido -->
+    <div
+      aria-hidden="true"
+      class="envelope-flap pointer-events-none absolute inset-x-0 top-0 h-[47%] bg-gradient-to-b from-rosa-velo/90 via-papel-marfil/80 to-lila-velo/70 shadow-[0_18px_36px_-18px_rgba(143,52,84,0.22)]"
+    ></div>
+
+    <!-- Guirnalda floral superior -->
+    <div class="relative z-10 w-full -mx-2 pointer-events-none select-none">
+      <Picture
+        src={guirnaldaFloral}
+        alt=""
+        widths={[430, 860]}
+        sizes="430px"
+        formats={["avif", "webp"]}
+        fetchpriority="high"
+        loading="eager"
+        pictureAttributes={{ class: "w-full block" }}
+        class="w-full h-auto object-contain mix-blend-multiply opacity-95"
+      />
+    </div>
+
+    <!-- Centro: dedicatoria y sello de lacre interactivo -->
+    <div class="relative z-20 flex flex-col items-center gap-4 my-auto">
+      <p class="font-serif italic text-[22px] text-lila-profundo tracking-wide">
+        Para ti, con todo mi cariño
+      </p>
+
+      <h2 id="envelope-title" class="font-script font-semibold text-[48px] leading-[1.15] text-rosa-profundo">
+        Anandha Georyet
+      </h2>
+
+      <p class="font-sans text-[13px] font-medium uppercase tracking-[0.22em] text-salvia-profundo">
+        Mis XV Años · 13 · 02 · 2027
+      </p>
+
+      <button
+        id="open-envelope-btn"
+        type="button"
+        aria-label="Abrir invitación de Anandha Georyet"
+        class="group relative mt-4 flex flex-col items-center gap-3 focus-visible:outline-none"
+      >
+        <span
+          aria-hidden="true"
+          class="absolute -inset-6 rounded-full wash-blush opacity-90 group-hover:scale-110 transition-transform duration-300"
+        ></span>
+        <span
+          class="wax-seal seal-breathe relative z-10 w-24 h-24 shrink-0 aspect-square rounded-full flex items-center justify-center text-papel-marfil group-hover:scale-105 group-focus-visible:ring-4 group-focus-visible:ring-lila-bruma transition-transform duration-300 cursor-pointer"
+        >
+          <span class="font-serif font-semibold text-[32px] leading-none tracking-[0.12em] pl-[0.12em] drop-shadow-[0_1px_1px_rgba(92,28,50,0.35)] select-none">XV</span>
+        </span>
+        <span class="relative z-10 font-sans text-[13px] font-medium uppercase tracking-[0.2em] text-tinta-suave group-hover:text-rosa-profundo transition-colors">
+          Toca el sello para abrir
+        </span>
+      </button>
+    </div>
+
+    <!-- Guirnalda floral inferior espejada -->
+    <div class="relative z-10 w-full -mx-2 pointer-events-none select-none rotate-180 opacity-85">
+      <Picture
+        src={guirnaldaFloral}
+        alt=""
+        widths={[430, 860]}
+        sizes="430px"
+        formats={["avif", "webp"]}
+        loading="eager"
+        pictureAttributes={{ class: "w-full block" }}
+        class="w-full h-auto object-contain mix-blend-multiply"
+      />
+    </div>
+  </div>
+</div>
+
+<script>
+  const overlay = document.getElementById("envelope-overlay");
+  const openBtn = document.getElementById("open-envelope-btn");
+
+  function closeEnvelope() {
+    if (!overlay || overlay.dataset.closing === "true") return;
+    overlay.dataset.closing = "true";
+    document.body.classList.remove("envelope-locked");
+    window.dispatchEvent(new CustomEvent("invitation:open"));
+
+    overlay.classList.add("is-opening");
+    const animations = overlay.getAnimations({ subtree: true });
+    if (animations.length === 0) {
+      overlay.remove();
+      return;
+    }
+
+    const finalize = () => {
+      overlay.remove();
+    };
+    overlay.addEventListener("transitionend", finalize, { once: true });
+    window.setTimeout(finalize, 800);
+  }
+
+  openBtn?.addEventListener("click", closeEnvelope);
+</script>

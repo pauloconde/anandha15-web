@@ -1,0 +1,226 @@
+@import "tailwindcss";
+
+@theme {
+  --color-papel-marfil: #fffdfc;
+  --color-papel-rubor: #fcf6f8;
+  --color-rosa-petalo: #f2a8c0;
+  --color-rosa-velo: #fcebf0;
+  --color-rosa-sello: #c96484;
+  --color-rosa-profundo: #8f3454;
+  --color-lila-bruma: #c9b0dc;
+  --color-lila-velo: #f5effa;
+  --color-lila-profundo: #68507a;
+  --color-salvia-suave: #9cb08e;
+  --color-salvia-profundo: #536648;
+  --color-tinta-cacao: #332528;
+  --color-tinta-suave: #6e5c60;
+  --color-vino: #722f37;
+  --color-dorado: #d4af37;
+  --color-fucsia: #d93870;
+
+  --font-script: "Dancing Script", cursive;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Quicksand", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-papel-rubor);
+    color: var(--color-tinta-cacao);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body.envelope-locked {
+    overflow: hidden;
+    height: 100dvh;
+  }
+}
+
+/* Sutil textura de papel de algodón artesanal */
+.paper-texture {
+  background-color: var(--color-papel-marfil);
+  background-image:
+    radial-gradient(ellipse 85% 40% at 15% 12%, rgba(242, 168, 192, 0.14) 0%, transparent 65%),
+    radial-gradient(ellipse 80% 45% at 88% 36%, rgba(201, 176, 220, 0.15) 0%, transparent 65%),
+    radial-gradient(ellipse 75% 40% at 18% 68%, rgba(156, 176, 142, 0.10) 0%, transparent 62%),
+    radial-gradient(ellipse 90% 45% at 80% 90%, rgba(242, 168, 192, 0.15) 0%, transparent 68%);
+}
+
+/* Velos orgánicos de acuarela sin bordes rígidos */
+.wash-blush {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(242, 168, 192, 0.26) 0%,
+    rgba(242, 168, 192, 0.10) 46%,
+    rgba(255, 253, 252, 0) 74%
+  );
+}
+
+.wash-lavender {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(201, 176, 220, 0.26) 0%,
+    rgba(201, 176, 220, 0.09) 48%,
+    rgba(255, 253, 252, 0) 74%
+  );
+}
+
+.wash-garden {
+  background:
+    radial-gradient(ellipse at 28% 35%, rgba(242, 168, 192, 0.24) 0%, transparent 60%),
+    radial-gradient(ellipse at 74% 64%, rgba(201, 176, 220, 0.24) 0%, transparent 60%),
+    radial-gradient(ellipse at 50% 50%, rgba(156, 176, 142, 0.10) 0%, transparent 68%);
+}
+
+.wash-veil {
+  background: radial-gradient(
+    ellipse 96% 92% at 50% 50%,
+    rgba(255, 253, 252, 0.86) 0%,
+    rgba(252, 246, 248, 0.62) 60%,
+    rgba(255, 253, 252, 0) 100%
+  );
+}
+
+.wash-white-oval {
+  background: radial-gradient(
+    closest-side at 50% 50%,
+    #ffffff 0%,
+    #ffffff 32%,
+    rgba(255, 255, 255, 0.82) 52%,
+    rgba(255, 255, 255, 0.44) 70%,
+    rgba(255, 255, 255, 0.14) 86%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+/* Muestras de color tipo gota orgánica de acuarela */
+.watercolor-drop {
+  border-radius: 56% 44% 60% 40% / 45% 58% 42% 55%;
+  box-shadow:
+    inset 0 2px 5px rgba(255, 255, 255, 0.45),
+    0 6px 14px -6px rgba(51, 37, 40, 0.22);
+}
+
+.watercolor-drop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 112%;
+  height: 1.5px;
+  background-color: rgba(255, 253, 252, 0.9);
+  transform: rotate(-38deg);
+  box-shadow: 0 0 3px rgba(51, 37, 40, 0.35);
+}
+
+/* Botón artesanal con resplandor de acuarela y transición suave */
+.btn-watercolor {
+  background: linear-gradient(135deg, #de7e9d 0%, #c96484 55%, #b975a3 100%);
+  box-shadow:
+    0 12px 26px -10px rgba(143, 52, 84, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms ease-out,
+    filter 240ms ease-out;
+}
+
+.btn-watercolor:hover {
+  filter: brightness(1.04);
+  box-shadow:
+    0 16px 32px -10px rgba(143, 52, 84, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.btn-watercolor:active {
+  transform: scale(0.97);
+}
+
+.btn-petal {
+  background: radial-gradient(ellipse at center, rgba(255, 253, 252, 0.94) 0%, rgba(252, 235, 240, 0.72) 100%);
+  box-shadow: 0 8px 24px -10px rgba(143, 52, 84, 0.25);
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 240ms ease-out,
+    box-shadow 240ms ease-out;
+}
+
+.btn-petal:hover {
+  background: radial-gradient(ellipse at center, rgba(255, 253, 252, 0.98) 0%, rgba(245, 239, 250, 0.92) 100%);
+  box-shadow: 0 12px 28px -10px rgba(104, 80, 122, 0.32);
+}
+
+.btn-petal:active {
+  transform: scale(0.97);
+}
+
+/* Sobre de apertura: solapa y sello de lacre */
+.envelope-flap {
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+}
+
+.wax-seal {
+  background: radial-gradient(circle at 32% 28%, #ebabc0 0%, #c96484 54%, #9e3f5e 100%);
+  border-radius: 50%;
+  box-shadow:
+    0 12px 28px -6px rgba(143, 52, 84, 0.48),
+    inset 0 2px 4px rgba(255, 255, 255, 0.45),
+    inset 0 -3px 6px rgba(84, 24, 46, 0.32),
+    inset 0 0 0 6px rgba(154, 62, 93, 0.22),
+    inset 0 0 0 7px rgba(255, 255, 255, 0.32);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .seal-breathe {
+    animation: seal-breathe 3.2s ease-in-out infinite;
+  }
+
+  @keyframes seal-breathe {
+    0%, 100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.045);
+    }
+  }
+
+  .envelope-overlay {
+    transition: opacity 650ms cubic-bezier(0.22, 1, 0.36, 1), visibility 650ms;
+  }
+
+  .envelope-flap {
+    transition: transform 720ms cubic-bezier(0.22, 1, 0.36, 1), opacity 550ms ease-out;
+  }
+
+  .envelope-overlay.is-opening .envelope-flap {
+    transform: rotateX(175deg);
+    opacity: 0.25;
+  }
+
+  .envelope-overlay.is-opening {
+    opacity: 0;
+  }
+
+  /* Revelado sutil guiado por scroll (compositor puro) */
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes bloom-in {
+      from {
+        opacity: 0.25;
+        transform: translateY(18px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .scroll-bloom {
+      animation: bloom-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}

@@ -1,0 +1,110 @@
+---
+---
+
+<section
+  aria-label="Cuenta regresiva"
+  class="scroll-bloom relative py-10 px-6 flex flex-col items-center text-center gap-6"
+>
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute -inset-x-6 -inset-y-4 wash-garden rounded-full opacity-90"
+  ></div>
+
+  <div class="relative z-10 flex flex-col items-center gap-2">
+    <span class="font-script font-semibold text-[38px] leading-[1.16] text-rosa-profundo">
+      Cada latido nos acerca
+    </span>
+    <p class="font-serif italic text-[19px] leading-[1.35] text-tinta-suave max-w-[320px] text-pretty">
+      Para vivir juntos una noche entre flores, música y alegría
+    </p>
+  </div>
+
+  <!-- Números flotantes sobre pétalos de acuarela (sin recuadros ni bordes) -->
+  <div class="relative z-10 w-full grid grid-cols-4 gap-2 pt-1">
+    <div class="relative flex flex-col items-center justify-center py-4">
+      <span aria-hidden="true" class="absolute inset-0 wash-blush rounded-full"></span>
+      <span
+        id="cd-days"
+        class="relative font-serif text-[38px] leading-none font-medium text-tinta-cacao tabular-nums"
+      >
+        00
+      </span>
+      <span class="relative font-sans text-[13px] font-medium uppercase tracking-[0.16em] text-salvia-profundo mt-2">
+        Días
+      </span>
+    </div>
+
+    <div class="relative flex flex-col items-center justify-center py-4">
+      <span aria-hidden="true" class="absolute inset-0 wash-lavender rounded-full"></span>
+      <span
+        id="cd-hours"
+        class="relative font-serif text-[38px] leading-none font-medium text-tinta-cacao tabular-nums"
+      >
+        00
+      </span>
+      <span class="relative font-sans text-[13px] font-medium uppercase tracking-[0.16em] text-salvia-profundo mt-2">
+        Horas
+      </span>
+    </div>
+
+    <div class="relative flex flex-col items-center justify-center py-4">
+      <span aria-hidden="true" class="absolute inset-0 wash-blush rounded-full"></span>
+      <span
+        id="cd-minutes"
+        class="relative font-serif text-[38px] leading-none font-medium text-tinta-cacao tabular-nums"
+      >
+        00
+      </span>
+      <span class="relative font-sans text-[13px] font-medium uppercase tracking-[0.16em] text-salvia-profundo mt-2">
+        Min
+      </span>
+    </div>
+
+    <div class="relative flex flex-col items-center justify-center py-4">
+      <span aria-hidden="true" class="absolute inset-0 wash-lavender rounded-full"></span>
+      <span
+        id="cd-seconds"
+        class="relative font-serif text-[38px] leading-none font-medium text-tinta-cacao tabular-nums"
+      >
+        00
+      </span>
+      <span class="relative font-sans text-[13px] font-medium uppercase tracking-[0.16em] text-salvia-profundo mt-2">
+        Seg
+      </span>
+    </div>
+  </div>
+</section>
+
+<script>
+  const targetMs = new Date("2027-02-13T20:00:00-04:00").getTime();
+  const daysEl = document.getElementById("cd-days");
+  const hoursEl = document.getElementById("cd-hours");
+  const minutesEl = document.getElementById("cd-minutes");
+  const secondsEl = document.getElementById("cd-seconds");
+
+  const pad = (n: number) => (n < 10 ? `0${n}` : String(n));
+
+  function updateCountdown() {
+    const diff = targetMs - Date.now();
+    if (diff <= 0) {
+      if (daysEl) daysEl.textContent = "00";
+      if (hoursEl) hoursEl.textContent = "00";
+      if (minutesEl) minutesEl.textContent = "00";
+      if (secondsEl) secondsEl.textContent = "00";
+      return;
+    }
+
+    const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const m = Math.floor((diff / (1000 * 60)) % 60);
+    const s = Math.floor((diff / 1000) % 60);
+
+    if (daysEl) daysEl.textContent = pad(d);
+    if (hoursEl) hoursEl.textContent = pad(h);
+    if (minutesEl) minutesEl.textContent = pad(m);
+    if (secondsEl) secondsEl.textContent = pad(s);
+  }
+
+  updateCountdown();
+  window.setInterval(updateCountdown, 1000);
+</script>
