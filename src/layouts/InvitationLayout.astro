@@ -46,7 +46,7 @@ const backdropFloral = await getImage({
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#fcf6f8" />
+    <meta name="theme-color" content="#fceef4" />
     <title>{title}</title>
     <meta name="description" content={description} />
     {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
@@ -89,7 +89,7 @@ const backdropFloral = await getImage({
         loading="lazy"
         width={backdropFloral.attributes.width}
         height={backdropFloral.attributes.height}
-        class="absolute -top-12 left-1/2 -translate-x-1/2 w-[1250px] max-w-none opacity-45 blur-[2px] mix-blend-multiply"
+        class="absolute -top-12 left-1/2 -translate-x-1/2 w-[1250px] max-w-none opacity-60 blur-[2px] saturate-[1.25] mix-blend-multiply"
       />
       <img
         src={backdropFloral.src}
@@ -97,7 +97,7 @@ const backdropFloral = await getImage({
         loading="lazy"
         width={backdropFloral.attributes.width}
         height={backdropFloral.attributes.height}
-        class="absolute -bottom-14 left-1/2 -translate-x-1/2 w-[1250px] max-w-none opacity-45 blur-[2px] rotate-180 mix-blend-multiply"
+        class="absolute -bottom-14 left-1/2 -translate-x-1/2 w-[1250px] max-w-none opacity-60 blur-[2px] saturate-[1.25] rotate-180 mix-blend-multiply"
       />
     </div>
 

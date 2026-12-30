@@ -9,7 +9,6 @@ import CalendarButton from "../components/CalendarButton.astro";
 
 import guirnaldaFloral from "../assets/images/guirnalda-floral-acuarela.png";
 import enredaderaFloral from "../assets/images/enredadera-floral-acuarela.png";
-import ilustracionAnandha from "../assets/images/ilustracion-anandha-acuarela.webp";
 ---
 
 <InvitationLayout>
@@ -28,7 +27,12 @@ import ilustracionAnandha from "../assets/images/ilustracion-anandha-acuarela.we
     ></div>
 
     <!-- 1. PORTADA FLORAL -->
-    <header class="relative flex flex-col items-center text-center pt-1 pb-10 px-6">
+    <header class="relative flex flex-col items-center text-center pt-1 pb-12 px-6">
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-x-0 top-20 bottom-6 wash-garden opacity-90"
+      ></div>
+
       <div class="w-[108%] -mx-4 select-none pointer-events-none">
         <Picture
           src={guirnaldaFloral}
@@ -39,53 +43,49 @@ import ilustracionAnandha from "../assets/images/ilustracion-anandha-acuarela.we
           fetchpriority="high"
           loading="eager"
           pictureAttributes={{ class: "w-full block" }}
-          class="w-full h-auto object-contain mix-blend-multiply"
+          class="w-full h-auto object-contain mix-blend-multiply saturate-[1.24]"
         />
       </div>
 
-      <div class="relative z-10 flex flex-col items-center gap-2.5 mt-2">
+      <div class="relative z-10 flex flex-col items-center gap-3 mt-4">
         <p class="font-serif italic text-[20px] leading-[1.35] text-tinta-suave max-w-[320px] text-pretty">
           Hay sueños que florecen una sola vez en la vida…
         </p>
 
-        <p class="font-sans text-[14px] font-medium uppercase tracking-[0.22em] text-salvia-profundo mt-1">
-          Mis <span class="font-serif font-semibold text-[22px] tracking-[0.06em] text-rosa-profundo px-0.5">XV</span> Años
+        <p class="font-sans text-[14px] font-medium uppercase tracking-[0.22em] text-salvia-profundo mt-2">
+          Mis <span class="font-serif font-semibold text-[24px] tracking-[0.06em] text-rosa-profundo px-0.5">XV</span> Años
         </p>
 
         <h1 class="flex flex-col items-center mt-1">
-          <span class="font-script font-semibold text-[50px] leading-[1.12] text-tinta-cacao">
+          <span class="font-script font-semibold text-[54px] leading-[1.1] text-tinta-cacao">
             Anandha Georyet
           </span>
-          <span class="font-serif text-[21px] tracking-[0.14em] uppercase text-rosa-profundo/90 font-medium mt-1">
+          <span class="font-serif text-[22px] tracking-[0.15em] uppercase text-rosa-profundo font-semibold mt-1.5">
             Alkhatib Altuve
           </span>
         </h1>
 
-        <div class="flex items-center justify-center gap-2.5 mt-2 text-salvia-profundo">
-          <span class="w-1.5 h-1.5 rounded-full bg-rosa-petalo/80" aria-hidden="true"></span>
-          <p class="font-sans text-[14px] font-medium uppercase tracking-[0.16em]">
+        <div class="flex items-center justify-center gap-2.5 mt-3 text-salvia-profundo">
+          <span class="w-2 h-2 rounded-full bg-rosa-petalo" aria-hidden="true"></span>
+          <p class="font-sans text-[14px] font-semibold uppercase tracking-[0.16em]">
             Sábado · 13 de febrero de 2027
           </p>
-          <span class="w-1.5 h-1.5 rounded-full bg-lila-bruma/80" aria-hidden="true"></span>
+          <span class="w-2 h-2 rounded-full bg-lila-bruma" aria-hidden="true"></span>
         </div>
       </div>
 
-      <!-- Ilustración en acuarela fundida orgánicamente sobre óvalo blanco difuminado -->
-      <div class="relative w-[106%] -mx-3 max-w-[396px] mt-4 mb-7 flex justify-center">
-        <div
-          aria-hidden="true"
-          class="pointer-events-none absolute -inset-x-8 -inset-y-10 wash-white-oval blur-xl rounded-full"
-        ></div>
+      <!-- Ramo floral central sutil para equilibrar la portada -->
+      <div class="relative z-10 w-56 my-6 pointer-events-none select-none opacity-90">
         <Picture
-          src={ilustracionAnandha}
-          alt="Ilustración en acuarela de Anandha Georyet con vestido floral rosa y lila"
-          widths={[396, 792]}
-          sizes="396px"
+          src={guirnaldaFloral}
+          alt=""
+          widths={[240, 480]}
+          sizes="224px"
           formats={["avif", "webp"]}
           fetchpriority="high"
           loading="eager"
-          pictureAttributes={{ class: "relative z-10 w-full block" }}
-          class="w-full h-auto object-contain"
+          pictureAttributes={{ class: "w-full block" }}
+          class="w-full h-auto object-contain mix-blend-multiply saturate-[1.24]"
         />
       </div>
 
@@ -118,7 +118,7 @@ import ilustracionAnandha from "../assets/images/ilustracion-anandha-acuarela.we
           formats={["avif", "webp"]}
           loading="lazy"
           pictureAttributes={{ class: "w-full block" }}
-          class="w-full h-auto max-h-96 object-contain mix-blend-multiply opacity-90"
+          class="w-full h-auto max-h-96 object-contain mix-blend-multiply saturate-[1.24] opacity-95"
         />
       </div>
 
@@ -160,7 +160,7 @@ import ilustracionAnandha from "../assets/images/ilustracion-anandha-acuarela.we
           formats={["avif", "webp"]}
           loading="lazy"
           pictureAttributes={{ class: "w-full block" }}
-          class="w-full h-auto max-h-96 object-contain mix-blend-multiply -scale-x-100 opacity-90"
+          class="w-full h-auto max-h-96 object-contain mix-blend-multiply saturate-[1.24] -scale-x-100 opacity-95"
         />
       </div>
     </section>
@@ -400,9 +400,52 @@ import ilustracionAnandha from "../assets/images/ilustracion-anandha-acuarela.we
       </article>
     </section>
 
+    <BotanicalDivider variant="lavender" />
+
+    <!-- 6. LLUVIA DE SOBRES -->
+    <section
+      aria-label="Lluvia de sobres"
+      class="scroll-bloom relative py-10 px-6 flex flex-col items-center text-center gap-3"
+    >
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -inset-x-6 -inset-y-2 wash-garden rounded-full opacity-95"
+      ></div>
+
+      <svg
+        class="relative z-10 w-10 h-10 text-rosa-profundo"
+        viewBox="0 0 36 36"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.25"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <rect x="4" y="9" width="28" height="19" rx="3" />
+        <path d="M4.8 10.2 18 19.5l13.2-9.3" />
+        <path
+          d="M18 16.3c-1-1.3-3.1-1.2-3.7.4-.5 1.4.8 2.8 3.7 4.6 2.9-1.8 4.2-3.2 3.7-4.6-.6-1.6-2.7-1.7-3.7-.4Z"
+          fill="rgba(240, 98, 146, 0.35)"
+        />
+      </svg>
+
+      <h2 class="relative z-10 font-script font-semibold text-[40px] leading-[1.16] text-rosa-profundo">
+        Lluvia de sobres
+      </h2>
+
+      <p class="relative z-10 font-serif italic text-[19px] leading-[1.35] text-lila-profundo max-w-[310px] text-pretty">
+        Tu compañía es mi mayor tesoro
+      </p>
+
+      <p class="relative z-10 font-sans text-[15px] leading-[1.6] text-tinta-suave text-pretty max-w-[320px]">
+        Si deseas tener un detalle conmigo en esta noche tan especial, te agradeceré que tu regalo sea en metálico a través de nuestra lluvia de sobres.
+      </p>
+    </section>
+
     <BotanicalDivider variant="rose" />
 
-    <!-- 6. CONFIRMACIÓN DE ASISTENCIA (RSVP) -->
+    <!-- 7. CONFIRMACIÓN DE ASISTENCIA (RSVP) -->
     <section
       id="rsvp"
       aria-label="Confirmación de asistencia"
@@ -450,9 +493,9 @@ import ilustracionAnandha from "../assets/images/ilustracion-anandha-acuarela.we
       </div>
     </section>
 
-    <!-- 7. CIERRE FLORAL -->
+    <!-- 8. CIERRE FLORAL -->
     <footer class="relative pt-4 pb-12 px-6 flex flex-col items-center text-center gap-2.5">
-      <div class="w-48 overflow-hidden flex justify-center pointer-events-none select-none rotate-180 opacity-85">
+      <div class="w-48 overflow-hidden flex justify-center pointer-events-none select-none rotate-180 opacity-90">
         <Picture
           src={guirnaldaFloral}
           alt="Detalle floral de cierre en acuarela"
@@ -461,7 +504,7 @@ import ilustracionAnandha from "../assets/images/ilustracion-anandha-acuarela.we
           formats={["avif", "webp"]}
           loading="lazy"
           pictureAttributes={{ class: "w-full block" }}
-          class="w-full h-auto object-contain mix-blend-multiply"
+          class="w-full h-auto object-contain mix-blend-multiply saturate-[1.24]"
         />
       </div>
 

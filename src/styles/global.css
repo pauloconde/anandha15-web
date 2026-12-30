@@ -1,22 +1,22 @@
 @import "tailwindcss";
 
 @theme {
-  --color-papel-marfil: #fffdfc;
-  --color-papel-rubor: #fcf6f8;
-  --color-rosa-petalo: #f2a8c0;
-  --color-rosa-velo: #fcebf0;
-  --color-rosa-sello: #c96484;
-  --color-rosa-profundo: #8f3454;
-  --color-lila-bruma: #c9b0dc;
-  --color-lila-velo: #f5effa;
-  --color-lila-profundo: #68507a;
-  --color-salvia-suave: #9cb08e;
-  --color-salvia-profundo: #536648;
-  --color-tinta-cacao: #332528;
-  --color-tinta-suave: #6e5c60;
-  --color-vino: #722f37;
-  --color-dorado: #d4af37;
-  --color-fucsia: #d93870;
+  --color-papel-marfil: #fffcfe;
+  --color-papel-rubor: #fceef4;
+  --color-rosa-petalo: #f06292;
+  --color-rosa-velo: #fad2e2;
+  --color-rosa-sello: #d8296b;
+  --color-rosa-profundo: #9c1449;
+  --color-lila-bruma: #9e6be0;
+  --color-lila-velo: #ebdcfb;
+  --color-lila-profundo: #5e3591;
+  --color-salvia-suave: #659661;
+  --color-salvia-profundo: #396637;
+  --color-tinta-cacao: #2a1921;
+  --color-tinta-suave: #5a424c;
+  --color-vino: #7a1f2b;
+  --color-dorado: #d4a11e;
+  --color-fucsia: #e61e6e;
 
   --font-script: "Dancing Script", cursive;
   --font-serif: "Cormorant Garamond", Georgia, serif;
@@ -38,60 +38,48 @@
   }
 }
 
-/* Sutil textura de papel de algodón artesanal */
+/* Sutil textura de papel de algodón con pigmentos florales vibrantes */
 .paper-texture {
   background-color: var(--color-papel-marfil);
   background-image:
-    radial-gradient(ellipse 85% 40% at 15% 12%, rgba(242, 168, 192, 0.14) 0%, transparent 65%),
-    radial-gradient(ellipse 80% 45% at 88% 36%, rgba(201, 176, 220, 0.15) 0%, transparent 65%),
-    radial-gradient(ellipse 75% 40% at 18% 68%, rgba(156, 176, 142, 0.10) 0%, transparent 62%),
-    radial-gradient(ellipse 90% 45% at 80% 90%, rgba(242, 168, 192, 0.15) 0%, transparent 68%);
+    radial-gradient(ellipse 85% 40% at 14% 10%, rgba(240, 98, 146, 0.22) 0%, transparent 65%),
+    radial-gradient(ellipse 80% 45% at 88% 34%, rgba(158, 107, 224, 0.22) 0%, transparent 65%),
+    radial-gradient(ellipse 75% 40% at 16% 66%, rgba(101, 150, 97, 0.16) 0%, transparent 62%),
+    radial-gradient(ellipse 90% 45% at 82% 90%, rgba(240, 98, 146, 0.22) 0%, transparent 68%);
 }
 
 /* Velos orgánicos de acuarela sin bordes rígidos */
 .wash-blush {
   background: radial-gradient(
     ellipse at center,
-    rgba(242, 168, 192, 0.26) 0%,
-    rgba(242, 168, 192, 0.10) 46%,
-    rgba(255, 253, 252, 0) 74%
+    rgba(240, 98, 146, 0.34) 0%,
+    rgba(240, 98, 146, 0.14) 48%,
+    rgba(255, 252, 254, 0) 75%
   );
 }
 
 .wash-lavender {
   background: radial-gradient(
     ellipse at center,
-    rgba(201, 176, 220, 0.26) 0%,
-    rgba(201, 176, 220, 0.09) 48%,
-    rgba(255, 253, 252, 0) 74%
+    rgba(158, 107, 224, 0.32) 0%,
+    rgba(158, 107, 224, 0.13) 48%,
+    rgba(255, 252, 254, 0) 75%
   );
 }
 
 .wash-garden {
   background:
-    radial-gradient(ellipse at 28% 35%, rgba(242, 168, 192, 0.24) 0%, transparent 60%),
-    radial-gradient(ellipse at 74% 64%, rgba(201, 176, 220, 0.24) 0%, transparent 60%),
-    radial-gradient(ellipse at 50% 50%, rgba(156, 176, 142, 0.10) 0%, transparent 68%);
+    radial-gradient(ellipse at 26% 32%, rgba(240, 98, 146, 0.32) 0%, transparent 60%),
+    radial-gradient(ellipse at 74% 64%, rgba(158, 107, 224, 0.32) 0%, transparent 60%),
+    radial-gradient(ellipse at 50% 50%, rgba(101, 150, 97, 0.16) 0%, transparent 68%);
 }
 
 .wash-veil {
   background: radial-gradient(
     ellipse 96% 92% at 50% 50%,
-    rgba(255, 253, 252, 0.86) 0%,
-    rgba(252, 246, 248, 0.62) 60%,
-    rgba(255, 253, 252, 0) 100%
-  );
-}
-
-.wash-white-oval {
-  background: radial-gradient(
-    closest-side at 50% 50%,
-    #ffffff 0%,
-    #ffffff 32%,
-    rgba(255, 255, 255, 0.82) 52%,
-    rgba(255, 255, 255, 0.44) 70%,
-    rgba(255, 255, 255, 0.14) 86%,
-    rgba(255, 255, 255, 0) 100%
+    rgba(255, 252, 254, 0.84) 0%,
+    rgba(252, 238, 244, 0.58) 62%,
+    rgba(255, 252, 254, 0) 100%
   );
 }
 
@@ -100,7 +88,7 @@
   border-radius: 56% 44% 60% 40% / 45% 58% 42% 55%;
   box-shadow:
     inset 0 2px 5px rgba(255, 255, 255, 0.45),
-    0 6px 14px -6px rgba(51, 37, 40, 0.22);
+    0 6px 14px -6px rgba(42, 25, 33, 0.28);
 }
 
 .watercolor-drop::after {
@@ -110,17 +98,17 @@
   margin: auto;
   width: 112%;
   height: 1.5px;
-  background-color: rgba(255, 253, 252, 0.9);
+  background-color: rgba(255, 252, 254, 0.92);
   transform: rotate(-38deg);
-  box-shadow: 0 0 3px rgba(51, 37, 40, 0.35);
+  box-shadow: 0 0 3px rgba(42, 25, 33, 0.38);
 }
 
 /* Botón artesanal con resplandor de acuarela y transición suave */
 .btn-watercolor {
-  background: linear-gradient(135deg, #de7e9d 0%, #c96484 55%, #b975a3 100%);
+  background: linear-gradient(135deg, #ed528a 0%, #d8296b 52%, #8e48c7 100%);
   box-shadow:
-    0 12px 26px -10px rgba(143, 52, 84, 0.45),
-    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    0 12px 28px -10px rgba(156, 20, 73, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.38);
   transition:
     transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 240ms ease-out,
@@ -128,10 +116,10 @@
 }
 
 .btn-watercolor:hover {
-  filter: brightness(1.04);
+  filter: brightness(1.06);
   box-shadow:
-    0 16px 32px -10px rgba(143, 52, 84, 0.52),
-    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    0 16px 34px -10px rgba(156, 20, 73, 0.58),
+    inset 0 1px 0 rgba(255, 255, 255, 0.48);
 }
 
 .btn-watercolor:active {
@@ -139,8 +127,8 @@
 }
 
 .btn-petal {
-  background: radial-gradient(ellipse at center, rgba(255, 253, 252, 0.94) 0%, rgba(252, 235, 240, 0.72) 100%);
-  box-shadow: 0 8px 24px -10px rgba(143, 52, 84, 0.25);
+  background: radial-gradient(ellipse at center, rgba(255, 252, 254, 0.94) 0%, rgba(250, 210, 226, 0.78) 100%);
+  box-shadow: 0 10px 26px -10px rgba(156, 20, 73, 0.28);
   transition:
     transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
     background 240ms ease-out,
@@ -148,8 +136,8 @@
 }
 
 .btn-petal:hover {
-  background: radial-gradient(ellipse at center, rgba(255, 253, 252, 0.98) 0%, rgba(245, 239, 250, 0.92) 100%);
-  box-shadow: 0 12px 28px -10px rgba(104, 80, 122, 0.32);
+  background: radial-gradient(ellipse at center, rgba(255, 252, 254, 0.98) 0%, rgba(235, 220, 251, 0.94) 100%);
+  box-shadow: 0 14px 30px -10px rgba(94, 53, 145, 0.36);
 }
 
 .btn-petal:active {
@@ -163,14 +151,14 @@
 }
 
 .wax-seal {
-  background: radial-gradient(circle at 32% 28%, #ebabc0 0%, #c96484 54%, #9e3f5e 100%);
+  background: radial-gradient(circle at 32% 28%, #f472a1 0%, #d8296b 54%, #9c1449 100%);
   border-radius: 50%;
   box-shadow:
-    0 12px 28px -6px rgba(143, 52, 84, 0.48),
+    0 14px 30px -6px rgba(156, 20, 73, 0.54),
     inset 0 2px 4px rgba(255, 255, 255, 0.45),
-    inset 0 -3px 6px rgba(84, 24, 46, 0.32),
-    inset 0 0 0 6px rgba(154, 62, 93, 0.22),
-    inset 0 0 0 7px rgba(255, 255, 255, 0.32);
+    inset 0 -3px 6px rgba(84, 14, 42, 0.38),
+    inset 0 0 0 6px rgba(156, 20, 73, 0.25),
+    inset 0 0 0 7px rgba(255, 255, 255, 0.36);
 }
 
 @media (prefers-reduced-motion: no-preference) {
